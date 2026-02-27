@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Nyra — Neural Youth Reasoning Agent</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #080810;
+      --surface: #0f0f1a;
+      --surface2: #161625;
+      --surface3: #1e1e30;
+      --border: #252540;
+      --border2: #2e2e50;
+      --accent: #8b5cf6;
+      --accent2: #6366f1;
+      --accent3: #a78bfa;
+      --green: #34d399;
+      --yellow: #fbbf24;
+      --red: #f87171;
+      --blue: #60a5fa;
+      --text: #e2e8f0;
+      --text2: #94a3b8;
+      --muted: #475569;
+      --nyra: linear-gradient(135deg, #8b5cf6, #6366f1, #60a5fa);
+      --nyra-glow: rgba(139,92,246,0.3);
+    }
+    body {
+      font-family: 'DM Sans', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+    /* Header */
+    header {
+      display: flex; align-items: center; gap: 14px;
+      padding: 12px 20px;
+      background: rgba(15,15,26,0.95);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0; z-index: 10;
+    }
+    .nyra-orb {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: var(--nyra);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 17px; position: relative; flex-shrink: 0;
+    }
+    .nyra-orb::after {
+      content: ''; position: absolute; inset: -3px; border-radius: 50%;
+      background: var(--nyra); opacity: 0.3;
+      animation: orb-pulse 3s ease-in-out infinite;
+    }
+    @keyframes orb-pulse { 0%,100%{transform:scale(1);opacity:0.3} 50%{transform:scale(1.3);opacity:0} }
+    .header-info h1 { font-size: 16px; font-weight: 700; background: var(--nyra); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .header-info .subtitle { font-size: 11px; color: var(--muted); font-family: 'DM Mono', monospace; }
+    .stage-badge {
+      display: flex; align-items: center; gap: 6px;
+      background: var(--surface2); border: 1px solid var(--border2);
+      padding: 5px 12px; border-radius: 999px; font-size: 12px; color: var(--text2);
+    }
+    .stage-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent3); animation: blink 2s infinite; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+    .header-right { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+    .mood-display {
+      display: flex; align-items: center; gap: 6px;
+      background: var(--surface2); border: 1px solid var(--border);
+      padding: 5px 12px; border-radius: 999px; font-size: 12px; color: var(--text2);
+    }
+    .online-pill {
+      display: flex; align-items: center; gap: 5px;
+      background: rgba(52,211,153,0.08); border: 1px solid rgba(52,211,153,0.2);
+      padding: 5px 10px; border-radius: 999px; font-size: 11px; color: var(--green);
+    }
+    .online-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); animation: blink 2s infinite; }
+    /* Layout */
+    .layout { display: flex; flex: 1; overflow: hidden; }
+    /* Sidebar */
+    .sidebar {
+      width: 260px; background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex; flex-direction: column; flex-shrink: 0; overflow: hidden;
+    }
+    .sidebar-tabs { display: flex; border-bottom: 1px solid var(--border); }
+    .sidebar-tab {
+      flex: 1; padding: 10px 4px; background: none; border: none;
+      color: var(--muted); cursor: pointer; font-size: 11px;
+      transition: all 0.2s; font-family: 'DM Sans', sans-serif;
+    }
+    .sidebar-tab.active { color: var(--accent3); border-bottom: 2px solid var(--accent3); }
+    .sidebar-content { flex: 1; overflow-y: auto; padding: 12px; }
+    .cognitive-card {
+      background: linear-gradient(135deg, rgba(139,92,246,0.1), rgba(99,102,241,0.05));
+      border: 1px solid rgba(139,92,246,0.2);
+      border-radius: 12px; padding: 14px; margin-bottom: 10px;
+    }
+    .cog-label { font-size: 10px; color: var(--accent3); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+    .cog-stage { font-size: 18px; font-weight: 700; margin-bottom: 2px; }
+    .cog-age { font-size: 11px; color: var(--muted); margin-bottom: 10px; }
+    .progress-bar { height: 4px; border-radius: 2px; background: var(--border2); overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--nyra); border-radius: 2px; transition: width 0.5s ease; }
+    .progress-label { font-size: 10px; color: var(--muted); margin-top: 4px; display: flex; justify-content: space-between; }
+    .stat-card {
+      background: var(--surface2); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 12px; margin-bottom: 6px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .stat-card .label { font-size: 11px; color: var(--muted); }
+    .stat-card .value { font-size: 20px; font-weight: 700; font-family: 'DM Mono', monospace; }
+    .advance-btn {
+      width: 100%;
+      background: linear-gradient(135deg, rgba(139,92,246,0.15), rgba(99,102,241,0.1));
+      border: 1px solid rgba(139,92,246,0.4);
+      border-radius: 10px; padding: 10px; color: var(--accent3);
+      cursor: pointer; font-size: 13px; font-family: 'DM Sans', sans-serif;
+      font-weight: 600; margin-bottom: 8px; transition: all 0.2s; display: none;
+    }
+    .advance-btn:hover { background: rgba(139,92,246,0.2); }
+    .advance-btn.visible { display: block; animation: slideIn 0.3s ease; }
+    @keyframes slideIn { from{opacity:0;transform:translateY(-8px)} to{opacity:1;transform:translateY(0)} }
+    .fact-item {
+      background: var(--surface2); border: 1px solid var(--border);
+      border-radius: 8px; padding: 8px 10px; margin-bottom: 5px; font-size: 12px;
+    }
+    .fact-item .subject { color: var(--blue); font-weight: 600; }
+    .fact-item .relation { color: var(--muted); margin: 0 3px; font-family: 'DM Mono', monospace; font-size: 11px; }
+    .fact-item .object { color: var(--green); font-weight: 600; }
+    .confidence-bar { height: 2px; border-radius: 1px; background: var(--border); margin-top: 5px; overflow: hidden; }
+    .confidence-fill { height: 100%; background: var(--nyra); border-radius: 1px; }
+    .question-item {
+      background: rgba(251,191,36,0.04); border: 1px solid rgba(251,191,36,0.15);
+      border-radius: 8px; padding: 10px; margin-bottom: 6px; font-size: 12px;
+    }
+    .question-item .q-label { font-size: 10px; color: var(--muted); margin-bottom: 4px; text-transform: uppercase; font-family: 'DM Mono', monospace; }
+    .question-item .q-text { color: var(--yellow); line-height: 1.4; }
+    .question-item .q-answer-btn {
+      margin-top: 8px; width: 100%;
+      background: rgba(251,191,36,0.08); border: 1px solid rgba(251,191,36,0.2);
+      border-radius: 6px; padding: 5px; color: var(--yellow);
+      font-size: 11px; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all 0.2s;
+    }
+    .question-item .q-answer-btn:hover { background: rgba(251,191,36,0.15); }
+    /* Chat */
+    .chat-area { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+    .messages {
+      flex: 1; overflow-y: auto; padding: 20px 24px;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .message { max-width: 72%; animation: fadeUp 0.3s ease; }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+    .message.user { align-self: flex-end; }
+    .message.nyra { align-self: flex-start; }
+    .bubble { padding: 11px 15px; border-radius: 16px; font-size: 14px; line-height: 1.55; }
+    .message.user .bubble {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: white; border-bottom-right-radius: 4px;
+      box-shadow: 0 4px 20px rgba(139,92,246,0.25);
+    }
+    .message.nyra .bubble { background: var(--surface2); border: 1px solid var(--border2); border-bottom-left-radius: 4px; }
+    .message .meta { font-size: 10px; color: var(--muted); margin-top: 4px; padding: 0 4px; font-family: 'DM Mono', monospace; }
+    .message.user .meta { text-align: right; }
+    .mode-badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 9px; padding: 2px 7px; border-radius: 999px;
+      margin-bottom: 6px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;
+    }
+    .mode-badge.learn { background: rgba(52,211,153,0.1); color: var(--green); }
+    .mode-badge.answer { background: rgba(96,165,250,0.1); color: var(--blue); }
+    .mode-badge.confused { background: rgba(248,113,113,0.1); color: var(--red); }
+    .mode-badge.curious { background: rgba(251,191,36,0.1); color: var(--yellow); }
+    .mode-badge.stage { background: rgba(139,92,246,0.1); color: var(--accent3); }
+    .learned-facts { margin-top: 8px; display: flex; flex-direction: column; gap: 3px; }
+    .mini-fact {
+      background: rgba(52,211,153,0.04); border: 1px solid rgba(52,211,153,0.12);
+      border-radius: 6px; padding: 4px 8px; font-size: 11px; font-family: 'DM Mono', monospace;
+    }
+    .curiosity-block { margin-top: 10px; }
+    .curiosity-header { font-size: 10px; color: var(--yellow); margin-bottom: 6px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    .curiosity-q {
+      background: rgba(251,191,36,0.04); border: 1px solid rgba(251,191,36,0.15);
+      border-radius: 8px; padding: 8px 10px; font-size: 13px; color: var(--yellow);
+      margin-bottom: 4px; line-height: 1.4; cursor: pointer; transition: background 0.2s;
+    }
+    .curiosity-q:hover { background: rgba(251,191,36,0.08); }
+    .advance-message {
+      background: linear-gradient(135deg, rgba(139,92,246,0.08), rgba(99,102,241,0.05));
+      border: 1px solid rgba(139,92,246,0.25);
+      border-radius: 12px; padding: 12px; margin-top: 10px;
+    }
+    .advance-message .adv-title { font-size: 11px; color: var(--accent3); font-weight: 700; margin-bottom: 4px; text-transform: uppercase; }
+    .advance-message .adv-text { font-size: 13px; color: var(--text2); line-height: 1.4; margin-bottom: 10px; }
+    .advance-message .adv-btn {
+      background: var(--nyra); border: none; border-radius: 8px; padding: 7px 14px;
+      color: white; font-size: 12px; font-weight: 600; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: opacity 0.2s;
+    }
+    .advance-message .adv-btn:hover { opacity: 0.85; }
+    /* Welcome */
+    .welcome-screen {
+      flex: 1; display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: 18px; text-align: center; padding: 40px;
+    }
+    .welcome-orb {
+      width: 80px; height: 80px; border-radius: 50%; background: var(--nyra);
+      display: flex; align-items: center; justify-content: center; font-size: 36px;
+      box-shadow: 0 0 60px var(--nyra-glow); animation: float 3s ease-in-out infinite; position: relative;
+    }
+    .welcome-orb::after {
+      content: ''; position: absolute; inset: -8px; border-radius: 50%;
+      border: 1px solid rgba(139,92,246,0.2); animation: ring 3s ease-in-out infinite;
+    }
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+    @keyframes ring { 0%,100%{transform:scale(1);opacity:0.5} 50%{transform:scale(1.1);opacity:0} }
+    .welcome-title { font-size: 32px; font-weight: 700; letter-spacing: -1px; }
+    .welcome-title span { background: var(--nyra); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .welcome-subtitle { font-size: 15px; color: var(--text2); max-width: 380px; line-height: 1.6; }
+    .examples-grid { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; max-width: 480px; }
+    .example-chip {
+      background: var(--surface2); border: 1px solid var(--border2);
+      border-radius: 999px; padding: 6px 14px; font-size: 12px;
+      cursor: pointer; transition: all 0.2s; color: var(--text2);
+    }
+    .example-chip:hover { border-color: var(--accent); color: var(--text); background: rgba(139,92,246,0.05); }
+    /* Input */
+    .input-area {
+      padding: 14px 20px; border-top: 1px solid var(--border);
+      background: var(--surface); display: flex; gap: 10px; align-items: flex-end;
+    }
+    .input-wrapper { flex: 1; }
+    textarea {
+      width: 100%; background: var(--surface2); border: 1px solid var(--border2);
+      border-radius: 12px; padding: 11px 15px; color: var(--text); font-size: 14px;
+      resize: none; outline: none; font-family: 'DM Sans', sans-serif;
+      line-height: 1.5; max-height: 120px; transition: border-color 0.2s;
+    }
+    textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(139,92,246,0.08); }
+    textarea::placeholder { color: var(--muted); }
+    .input-actions { display: flex; gap: 6px; margin-top: 6px; }
+    .action-btn {
+      background: var(--surface3); border: 1px solid var(--border);
+      border-radius: 8px; padding: 4px 10px; color: var(--text2);
+      font-size: 11px; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all 0.2s;
+    }
+    .action-btn:hover { border-color: var(--accent); color: var(--accent3); }
+    .send-btn {
+      width: 44px; height: 44px; background: var(--nyra); border: none;
+      border-radius: 12px; cursor: pointer; font-size: 16px;
+      display: flex; align-items: center; justify-content: center;
+      transition: opacity 0.2s; flex-shrink: 0; box-shadow: 0 4px 15px rgba(139,92,246,0.3);
+    }
+    .send-btn:hover { opacity: 0.85; }
+    .send-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+    /* Typing */
+    .typing-bubble { display: flex; gap: 4px; align-items: center; padding: 12px 16px; }
+    .typing-dot {
+      width: 6px; height: 6px; border-radius: 50%; background: var(--muted);
+      animation: typing-bounce 1.2s ease-in-out infinite;
+    }
+    .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes typing-bounce { 0%,60%,100%{transform:translateY(0)} 30%{transform:translateY(-6px)} }
+    /* Modal */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.75);
+      backdrop-filter: blur(4px); z-index: 100;
+      display: none; align-items: center; justify-content: center;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: var(--surface); border: 1px solid var(--border2);
+      border-radius: 16px; padding: 24px; width: 460px; max-width: 90vw;
+      animation: modalIn 0.2s ease;
+    }
+    @keyframes modalIn { from{opacity:0;transform:scale(0.95)} to{opacity:1;transform:scale(1)} }
+    .modal h3 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+    .modal .modal-question { font-size: 14px; color: var(--yellow); margin-bottom: 14px; line-height: 1.5; }
+    .modal textarea { height: 80px; margin-bottom: 12px; }
+    .modal-actions { display: flex; gap: 8px; justify-content: flex-end; }
+    .modal-cancel { background: none; border: 1px solid var(--border); border-radius: 8px; padding: 8px 14px; color: var(--muted); cursor: pointer; font-family: 'DM Sans', sans-serif; }
+    .modal-submit { background: var(--nyra); border: none; border-radius: 8px; padding: 8px 16px; color: white; font-weight: 600; cursor: pointer; font-family: 'DM Sans', sans-serif; }
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 999px; }
+
+    /* ── Modo aprendizaje interactivo ── */
+    .learn-panel {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.85);
+      backdrop-filter: blur(8px); z-index: 200;
+      display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .learn-panel.open { display: flex; }
+    .learn-box {
+      background: var(--surface); border: 1px solid var(--border2);
+      border-radius: 20px; width: 680px; max-width: 95vw;
+      max-height: 85vh; display: flex; flex-direction: column;
+      overflow: hidden; animation: modalIn 0.25s ease;
+    }
+    .learn-header {
+      padding: 20px 24px 16px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .learn-header h2 { font-size: 16px; font-weight: 700; }
+    .learn-header .close-btn {
+      background: none; border: none; color: var(--muted);
+      cursor: pointer; font-size: 18px; line-height: 1;
+    }
+    .learn-messages {
+      flex: 1; overflow-y: auto; padding: 20px;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .learn-msg { max-width: 85%; animation: fadeUp 0.2s ease; }
+    .learn-msg.user { align-self: flex-end; }
+    .learn-msg.nyra { align-self: flex-start; }
+    .learn-msg .lm-bubble {
+      padding: 10px 14px; border-radius: 14px; font-size: 13px; line-height: 1.55;
+    }
+    .learn-msg.user .lm-bubble {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: white; border-bottom-right-radius: 4px;
+    }
+    .learn-msg.nyra .lm-bubble {
+      background: var(--surface2); border: 1px solid var(--border2);
+      border-bottom-left-radius: 4px;
+    }
+
+    /* Curriculum card */
+    .curriculum-card {
+      background: linear-gradient(135deg, rgba(139,92,246,0.08), rgba(99,102,241,0.04));
+      border: 1px solid rgba(139,92,246,0.2);
+      border-radius: 12px; padding: 16px; margin-top: 10px;
+    }
+    .curriculum-card .cc-title { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+    .curriculum-card .cc-desc { font-size: 12px; color: var(--text2); margin-bottom: 12px; }
+    .module-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+    .module-item {
+      background: var(--surface3); border: 1px solid var(--border);
+      border-radius: 8px; padding: 8px 12px;
+      display: flex; align-items: center; gap: 8px; font-size: 12px;
+    }
+    .module-num {
+      width: 20px; height: 20px; border-radius: 50%;
+      background: var(--nyra); display: flex; align-items: center; justify-content: center;
+      font-size: 10px; font-weight: 700; color: white; flex-shrink: 0;
+    }
+    .module-done { background: rgba(52,211,153,0.1); border-color: rgba(52,211,153,0.2); }
+    .module-done .module-num { background: var(--green); }
+    .cc-confirm-btn {
+      width: 100%; background: var(--nyra); border: none; border-radius: 10px;
+      padding: 10px; color: white; font-weight: 600; font-size: 13px;
+      cursor: pointer; font-family: 'DM Sans', sans-serif; transition: opacity 0.2s;
+    }
+    .cc-confirm-btn:hover { opacity: 0.85; }
+
+    /* Progress bar en learn */
+    .learn-progress {
+      background: var(--surface2); border: 1px solid rgba(52,211,153,0.2);
+      border-radius: 10px; padding: 10px 14px; margin-top: 8px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .lp-bar { flex: 1; height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; }
+    .lp-fill { height: 100%; background: var(--green); border-radius: 2px; transition: width 0.5s; }
+    .lp-text { font-size: 11px; color: var(--green); font-family: 'DM Mono', monospace; flex-shrink: 0; }
+
+    /* Solution card */
+    .solution-card {
+      background: rgba(96,165,250,0.04); border: 1px solid rgba(96,165,250,0.15);
+      border-radius: 12px; padding: 14px; margin-top: 8px;
+    }
+    .solution-card .sc-title { font-size: 10px; color: var(--blue); font-weight: 700; text-transform: uppercase; margin-bottom: 8px; }
+    .solution-card .sc-answer { font-size: 13px; line-height: 1.55; margin-bottom: 10px; }
+    .reasoning-chain { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; }
+    .rc-step {
+      background: var(--surface3); border-radius: 6px; padding: 5px 10px;
+      font-size: 11px; color: var(--text2); font-family: 'DM Mono', monospace;
+    }
+
+    .learn-input-area {
+      padding: 14px 20px; border-top: 1px solid var(--border);
+      display: flex; gap: 8px;
+    }
+    .learn-input-area textarea {
+      flex: 1; height: 44px; padding: 11px 14px; resize: none;
+    }
+    .learn-send-btn {
+      width: 44px; height: 44px; background: var(--nyra); border: none;
+      border-radius: 10px; cursor: pointer; font-size: 15px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Panel de aprendizaje interactivo -->
+<div class="learn-panel" id="learn-panel">
+  <div class="learn-box">
+    <div class="learn-header">
+      <h2>🎓 Aprender con Nyra</h2>
+      <button class="close-btn" onclick="closeLearnPanel()">✕</button>
+    </div>
+    <div class="learn-messages" id="learn-messages">
+      <div class="learn-msg nyra">
+        <div class="lm-bubble">¡Hola! ¿Qué quieres aprender hoy? Puedo enseñarte cualquier tema — desde Python hasta física cuántica. 🧠</div>
+      </div>
+    </div>
+    <div class="learn-input-area">
+      <textarea id="learn-input" placeholder="Escribe qué quieres aprender..." rows="1"
+        onkeydown="handleLearnKey(event)" oninput="autoResize(this)"></textarea>
+      <button class="learn-send-btn" onclick="sendLearnMessage()">➤</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <h3>🤔 Nyra pregunta...</h3>
+    <div class="modal-question" id="modal-question"></div>
+    <textarea id="modal-answer" placeholder="Tu respuesta..." rows="3"></textarea>
+    <div class="modal-actions">
+      <button class="modal-cancel" onclick="closeModal()">Cancelar</button>
+      <button class="modal-submit" onclick="submitAnswer()">Responder ✓</button>
+    </div>
+  </div>
+</div>
+
+<header>
+  <div class="nyra-orb">🧠</div>
+  <div class="header-info">
+    <h1>Nyra</h1>
+    <div class="subtitle">neural·youth·reasoning·agent</div>
+  </div>
+  <div class="stage-badge">
+    <div class="stage-dot"></div>
+    <span id="header-stage">Cargando...</span>
+  </div>
+  <div class="header-right">
+    <div class="mood-display">
+      <span id="mood-emoji">🧠</span>
+      <span id="mood-text">Pensando...</span>
+    </div>
+    <div class="online-pill">
+      <div class="online-dot"></div>
+      Online
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <div class="sidebar">
+    <div class="sidebar-tabs">
+      <button class="sidebar-tab active" onclick="setTab('stats')">📊 Stats</button>
+      <button class="sidebar-tab" onclick="setTab('knowledge')">🧩 Sabe</button>
+      <button class="sidebar-tab" onclick="setTab('questions')">❓ Curiosidad</button>
+    </div>
+    <div class="sidebar-content">
+      <div id="tab-stats">
+        <div class="cognitive-card">
+          <div class="cog-label">Etapa cognitiva</div>
+          <div class="cog-stage" id="cog-stage-name">—</div>
+          <div class="cog-age" id="cog-age">—</div>
+          <div class="progress-bar"><div class="progress-fill" id="cog-progress" style="width:0%"></div></div>
+          <div class="progress-label">
+            <span id="cog-facts">0 hechos</span>
+            <span id="cog-target">/ 0</span>
+          </div>
+        </div>
+        <button class="advance-btn" id="advance-btn" onclick="advanceStage()">🚀 ¡Nyra quiere avanzar de etapa!</button>
+        <div class="stat-card"><div class="label">Hechos</div><div class="value" id="stat-facts">0</div></div>
+        <div class="stat-card"><div class="label">Conceptos</div><div class="value" id="stat-nodes">0</div></div>
+        <div class="stat-card"><div class="label">Conexiones</div><div class="value" id="stat-edges">0</div></div>
+        <div class="stat-card"><div class="label">Preguntas</div><div class="value" id="stat-questions" style="color:var(--yellow)">0</div></div>
+      </div>
+      <div id="tab-knowledge" style="display:none"></div>
+      <div id="tab-questions" style="display:none"></div>
+    </div>
+  </div>
+
+  <div class="chat-area">
+    <div class="messages" id="messages">
+      <div class="welcome-screen" id="welcome">
+        <div class="welcome-orb">🧠</div>
+        <div class="welcome-title">Hola, soy <span>Nyra</span></div>
+        <div class="welcome-subtitle">Aprendo como un niño — desde vocales hasta conceptos complejos. Enséñame cosas y haré preguntas para entender el mundo.</div>
+        <div class="examples-grid">
+          <div class="example-chip" onclick="useExample('el cielo es azul')">el cielo es azul</div>
+          <div class="example-chip" onclick="useExample('los perros tienen 4 patas')">los perros tienen 4 patas</div>
+          <div class="example-chip" onclick="useExample('la nieve es blanca y fría')">la nieve es blanca y fría</div>
+          <div class="example-chip" onclick="useExample('¿qué es España?')">¿qué es España?</div>
+          <div class="example-chip" onclick="useExample('¿qué es un perro?')">¿qué es un perro?</div>
+          <div class="example-chip" onclick="useExample('los gatos pueden saltar')">los gatos pueden saltar</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="input-area">
+      <div class="input-wrapper">
+        <textarea id="input" placeholder="Enséñame algo o hazme una pregunta... 💬" rows="1"
+          onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
+        <div class="input-actions">
+          <button class="action-btn" onclick="openLearnPanel()">🎓 Aprender tema</button>
+          <button class="action-btn" onclick="openSolveMode()">🔍 Resolver problema</button>
+          <button class="action-btn" onclick="triggerCuriosity()">🤔 Nyra pregunta</button>
+          <button class="action-btn" onclick="teachStage()">📚 Curriculum</button>
+        </div>
+      </div>
+      <button class="send-btn" id="send-btn" onclick="sendMessage()">➤</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const API = 'http://127.0.0.1:8000';
+  let hasMessages = false;
+  let currentQuestionId = null;
+  let currentQuestionAbout = null;
+
+  async function init() {
+    await refreshStats();
+    await refreshPersonality();
+    setInterval(proactiveCuriosity, 60000);
+    setInterval(refreshStats, 15000);
+    setInterval(refreshPersonality, 30000);
+  }
+
+  function setTab(tab) {
+    document.querySelectorAll('.sidebar-tab').forEach((t, i) => {
+      t.classList.toggle('active', ['stats','knowledge','questions'][i] === tab);
+    });
+    document.getElementById('tab-stats').style.display = tab === 'stats' ? 'block' : 'none';
+    document.getElementById('tab-knowledge').style.display = tab === 'knowledge' ? 'block' : 'none';
+    document.getElementById('tab-questions').style.display = tab === 'questions' ? 'block' : 'none';
+    if (tab === 'knowledge') loadKnowledge();
+    if (tab === 'questions') loadQuestions();
+  }
+
+  function handleKey(e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); } }
+  function autoResize(el) { el.style.height = 'auto'; el.style.height = Math.min(el.scrollHeight, 120) + 'px'; }
+  function useExample(text) { document.getElementById('input').value = text; sendMessage(); }
+  function hideWelcome() { if (!hasMessages) { document.getElementById('welcome')?.remove(); hasMessages = true; } }
+
+ async function sendMessage() {
+    const input = document.getElementById('input');
+    const msg = input.value.trim();
+    if (!msg) return;
+    hideWelcome();
+    addMessage(msg, 'user');
+    input.value = ''; input.style.height = 'auto';
+    document.getElementById('send-btn').disabled = true;
+    addTyping();
+
+    try {
+      // Detectar si es una pregunta (contiene ?, o empieza con cómo/qué/por qué/cuál)
+      const isQuestion = msg.includes('?') || 
+        /^(cómo|como|qué|que|por qué|por que|cuál|cual|dónde|donde|cuándo|cuando|explica|explícame)/i.test(msg);
+
+      let data;
+      if (isQuestion) {
+        // Preguntas → motor interactivo con conocimiento aprendido
+        const res = await fetch(`${API}/nyra/ask`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ question: msg })
+        });
+        data = await res.json();
+        // Adaptar formato
+        data.mode = 'answer';
+        data.message = data.message || data.response || '';
+      } else {
+        // Enseñarle algo → NLP normal
+        const res = await fetch(`${API}/chat`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: msg })
+        });
+        data = await res.json();
+      }
+
+      removeTyping();
+      addNyraResponse(data);
+      refreshStats();
+      if (data.mode === 'learn') setTimeout(checkAdvancement, 2000);
+    } catch(err) {
+      removeTyping();
+      addSystemMessage('⚠️ No puedo conectar con el servidor.');
+    }
+    document.getElementById('send-btn').disabled = false;
+  }
+  function addMessage(text, who) {
+    const msgs = document.getElementById('messages');
+    const div = document.createElement('div');
+    div.className = `message ${who}`;
+    div.innerHTML = `<div class="bubble">${escapeHtml(text)}</div><div class="meta">${who === 'user' ? 'tú' : 'nyra'} · ahora</div>`;
+    msgs.appendChild(div); msgs.scrollTop = msgs.scrollHeight;
+  }
+
+  function addSystemMessage(text) {
+    const msgs = document.getElementById('messages');
+    const div = document.createElement('div');
+    div.className = 'message nyra';
+    div.innerHTML = `<div class="bubble" style="color:var(--muted);font-size:13px">${escapeHtml(text)}</div>`;
+    msgs.appendChild(div); msgs.scrollTop = msgs.scrollHeight;
+  }
+
+  function addNyraResponse(data) {
+    const msgs = document.getElementById('messages');
+    const div = document.createElement('div');
+    div.className = 'message nyra';
+    const labels = { learn:'📚 Aprendí', answer:'💡 Respuesta', confused:'🤔 Confundida' };
+    let html = `<div class="bubble">
+      <div class="mode-badge ${data.mode}">${labels[data.mode] || '💬'}</div>
+      <div>${escapeHtml(data.message)}</div>`;
+    if (data.learned?.length > 0) {
+      html += `<div class="learned-facts">`;
+      data.learned.forEach(f => {
+        html += `<div class="mini-fact"><span style="color:var(--blue)">${f.subject}</span> <span style="color:var(--muted)">${f.relation}</span> <span style="color:var(--green)">${f.object}</span></div>`;
+      });
+      html += `</div>`;
+    }
+    if (data.questions?.length > 0) {
+      html += `<div class="curiosity-block"><div class="curiosity-header">✦ tengo curiosidad</div>`;
+      data.questions.forEach(q => { html += `<div class="curiosity-q">${escapeHtml(q.question)}</div>`; });
+      html += `</div>`;
+    }
+    html += `</div><div class="meta">nyra · ahora</div>`;
+    div.innerHTML = html; msgs.appendChild(div); msgs.scrollTop = msgs.scrollHeight;
+  }
+
+  function addCuriosityMessage(data) {
+    hideWelcome();
+    const msgs = document.getElementById('messages');
+    const div = document.createElement('div');
+    div.className = 'message nyra';
+    let html = `<div class="bubble">
+      <div class="mode-badge curious">🤔 Curiosidad proactiva</div>
+      <div style="color:var(--text2);margin-bottom:10px;font-size:13px">${escapeHtml(data.mood)}</div>`;
+    data.questions?.forEach(q => {
+      html += `<div class="curiosity-q" onclick="openModal('${q.id || ''}','${escapeAttr(q.question)}','${escapeAttr(q.about)}')">
+        ${escapeHtml(q.question)}
+        <div style="font-size:10px;color:var(--muted);margin-top:4px">Toca para responder →</div>
+      </div>`;
+    });
+    html += `</div><div class="meta">nyra · quiere saber más</div>`;
+    div.innerHTML = html; msgs.appendChild(div); msgs.scrollTop = msgs.scrollHeight;
+  }
+
+  function addAdvancementMessage(data) {
+    hideWelcome();
+    const msgs = document.getElementById('messages');
+    const div = document.createElement('div');
+    div.className = 'message nyra';
+    div.innerHTML = `<div class="bubble">
+      <div class="mode-badge stage">✦ Lista para crecer</div>
+      <div class="advance-message">
+        <div class="adv-title">Nyra quiere avanzar</div>
+        <div class="adv-text">${escapeHtml(data.message)}</div>
+        <button class="adv-btn" onclick="advanceStage()">Avanzar de etapa 🚀</button>
+      </div>
+    </div><div class="meta">nyra · autoevaluación</div>`;
+    msgs.appendChild(div); msgs.scrollTop = msgs.scrollHeight;
+  }
+
+  function addTyping() {
+    const msgs = document.getElementById('messages');
+    const div = document.createElement('div');
+    div.className = 'message nyra'; div.id = 'typing';
+    div.innerHTML = `<div class="bubble"><div class="typing-bubble">
+      <div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div>
+    </div></div>`;
+    msgs.appendChild(div); msgs.scrollTop = msgs.scrollHeight;
+  }
+  function removeTyping() { document.getElementById('typing')?.remove(); }
+
+  function openModal(id, question, about) {
+    currentQuestionId = id; currentQuestionAbout = about;
+    document.getElementById('modal-question').textContent = question;
+    document.getElementById('modal-answer').value = '';
+    document.getElementById('modal').classList.add('open');
+    setTimeout(() => document.getElementById('modal-answer').focus(), 100);
+  }
+  function closeModal() { document.getElementById('modal').classList.remove('open'); }
+
+  async function submitAnswer() {
+    const answer = document.getElementById('modal-answer').value.trim();
+    if (!answer) return;
+    const qId = currentQuestionId; const qAbout = currentQuestionAbout;
+    closeModal();
+    try {
+      const res = await fetch(`${API}/nyra/answer`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ answer, about: qAbout, question_id: qId })
+      });
+      const data = await res.json();
+      hideWelcome();
+      const msgs = document.getElementById('messages');
+      const div = document.createElement('div');
+      div.className = 'message nyra';
+      let html = `<div class="bubble">
+        <div class="mode-badge learn">📚 Aprendí con tu respuesta</div>
+        <div>${escapeHtml(data.reaction)}</div>`;
+      if (data.learned?.length > 0) {
+        html += `<div class="learned-facts">`;
+        data.learned.forEach(f => { html += `<div class="mini-fact"><span style="color:var(--blue)">${f.subject}</span> <span style="color:var(--muted)">${f.relation}</span> <span style="color:var(--green)">${f.object}</span></div>`; });
+        html += `</div>`;
+      }
+      if (data.follow_up) { html += `<div class="curiosity-block"><div class="curiosity-header">✦ y ahora me pregunto</div><div class="curiosity-q">${escapeHtml(data.follow_up)}</div></div>`; }
+      if (data.advancement_ready) {
+        html += `<div class="advance-message" style="margin-top:10px">
+          <div class="adv-title">Nyra quiere avanzar</div>
+          <div class="adv-text">${escapeHtml(data.advancement_ready.message)}</div>
+          <button class="adv-btn" onclick="advanceStage()">Avanzar 🚀</button>
+        </div>`;
+      }
+      html += `</div><div class="meta">nyra · ahora</div>`;
+      div.innerHTML = html; msgs.appendChild(div); msgs.scrollTop = msgs.scrollHeight;
+      refreshStats();
+    } catch(e) { console.error(e); }
+  }
+
+  async function triggerCuriosity() {
+    try {
+      const res = await fetch(`${API}/nyra/curious`, { method: 'POST' });
+      const data = await res.json();
+      if (data.questions?.length > 0) addCuriosityMessage(data);
+      else addSystemMessage('Nyra no tiene preguntas ahora mismo...');
+    } catch(e) { addSystemMessage('Error conectando con Nyra'); }
+  }
+
+  async function teachStage() {
+    addSystemMessage('📚 Enseñando etapa actual a Nyra...');
+    try {
+      const res = await fetch(`${API}/cognitive/teach/stage`, { method: 'POST' });
+      const data = await res.json();
+      hideWelcome();
+      const msgs = document.getElementById('messages');
+      const div = document.createElement('div');
+      div.className = 'message nyra';
+      div.innerHTML = `<div class="bubble">
+        <div class="mode-badge learn">📚 Etapa completada</div>
+        <div>Aprendí <strong>${data.facts_learned}</strong> hechos de la etapa <strong>${data.stage}</strong>.</div>
+        <div style="margin-top:6px;font-size:12px;color:var(--muted)">Total acumulado: ${data.total_facts} hechos</div>
+      </div><div class="meta">nyra · aprendizaje masivo</div>`;
+      msgs.appendChild(div); msgs.scrollTop = msgs.scrollHeight;
+      await refreshStats();
+      setTimeout(checkAdvancement, 1000);
+    } catch(e) { addSystemMessage('Error durante el aprendizaje'); }
+  }
+
+  async function checkAdvancement() {
+    try {
+      const res = await fetch(`${API}/nyra/wants-to-advance`);
+      const data = await res.json();
+      const btn = document.getElementById('advance-btn');
+      if (data.ready) {
+        btn.classList.add('visible');
+        if (hasMessages) addAdvancementMessage(data);
+      } else {
+        btn.classList.remove('visible');
+      }
+    } catch(e) {}
+  }
+
+  async function advanceStage() {
+    try {
+      const res = await fetch(`${API}/cognitive/advance`, { method: 'POST' });
+      const data = await res.json();
+      document.getElementById('advance-btn').classList.remove('visible');
+      hideWelcome();
+      const msgs = document.getElementById('messages');
+      const div = document.createElement('div');
+      div.className = 'message nyra';
+      div.innerHTML = `<div class="bubble">
+        <div class="mode-badge stage">✦ Nueva etapa</div>
+        <div>${escapeHtml(data.message || '¡Avancé de etapa!')}</div>
+      </div><div class="meta">nyra · creciendo</div>`;
+      msgs.appendChild(div); msgs.scrollTop = msgs.scrollHeight;
+      await refreshStats();
+    } catch(e) {}
+  }
+
+  async function proactiveCuriosity() {
+    if (!hasMessages) return;
+    try {
+      const res = await fetch(`${API}/nyra/curious`, { method: 'POST' });
+      const data = await res.json();
+      if (data.questions?.length > 0 && Math.random() < 0.5) addCuriosityMessage(data);
+    } catch(e) {}
+  }
+
+  async function refreshStats() {
+    try {
+      const [s, p, c] = await Promise.all([
+        fetch(`${API}/status`), fetch(`${API}/curiosity/pending`), fetch(`${API}/cognitive/status`)
+      ]);
+      const status = await s.json(); const pending = await p.json(); const cog = await c.json();
+      document.getElementById('stat-facts').textContent = status.memory?.total_facts ?? 0;
+      document.getElementById('stat-nodes').textContent = status.knowledge?.total_nodes ?? 0;
+      document.getElementById('stat-edges').textContent = status.knowledge?.total_edges ?? 0;
+      document.getElementById('stat-questions').textContent = pending.count ?? 0;
+      const stage = cog.stage; const progress = cog.progress;
+      document.getElementById('header-stage').textContent = stage?.name ?? '—';
+      document.getElementById('cog-stage-name').textContent = stage?.name ?? '—';
+      document.getElementById('cog-age').textContent = stage?.age_equiv ?? '—';
+      document.getElementById('cog-facts').textContent = `${progress?.total_facts ?? 0} hechos`;
+      document.getElementById('cog-target').textContent = `/ ${progress?.stage_target ?? 0}`;
+      document.getElementById('cog-progress').style.width = `${progress?.progress_percent ?? 0}%`;
+      if (progress?.can_advance) document.getElementById('advance-btn').classList.add('visible');
+    } catch(e) {}
+  }
+
+  async function refreshPersonality() {
+    try {
+      const res = await fetch(`${API}/nyra/personality`);
+      const data = await res.json();
+      document.getElementById('mood-emoji').textContent = data.current_emotion ?? '🧠';
+      document.getElementById('mood-text').textContent = (data.current_mood ?? '').substring(0, 22);
+    } catch(e) {}
+  }
+
+  async function loadKnowledge() {
+    const container = document.getElementById('tab-knowledge');
+    container.innerHTML = '<div style="color:var(--muted);font-size:12px;padding:8px;text-align:center">Cargando...</div>';
+    try {
+      const res = await fetch(`${API}/memory/all`);
+      const data = await res.json();
+      if (!data.knowledge?.length) { container.innerHTML = '<div style="color:var(--muted);font-size:12px;padding:12px;text-align:center">¡Enséñame algo!</div>'; return; }
+      container.innerHTML = data.knowledge.slice(0,40).map(f => `
+        <div class="fact-item">
+          <span class="subject">${f.subject}</span><span class="relation">${f.relation}</span><span class="object">${f.object}</span>
+          <div class="confidence-bar"><div class="confidence-fill" style="width:${f.confidence*100}%"></div></div>
+        </div>`).join('');
+    } catch(e) { container.innerHTML = '<div style="color:var(--red);font-size:12px;padding:8px">Error conectando</div>'; }
+  }
+
+  async function loadQuestions() {
+    const container = document.getElementById('tab-questions');
+    container.innerHTML = '<div style="color:var(--muted);font-size:12px;padding:8px;text-align:center">Cargando...</div>';
+    try {
+      const res = await fetch(`${API}/curiosity/pending`);
+      const data = await res.json();
+      if (!data.count) { container.innerHTML = '<div style="color:var(--muted);font-size:12px;padding:12px;text-align:center">No tengo preguntas pendientes 😊</div>'; return; }
+      container.innerHTML = data.questions.map(q => `
+        <div class="question-item">
+          <div class="q-label">sobre: ${q.about}</div>
+          <div class="q-text">${escapeHtml(q.question)}</div>
+          <button class="q-answer-btn" onclick="openModal('${q.id}','${escapeAttr(q.question)}','${escapeAttr(q.about)}')">Responder →</button>
+        </div>`).join('');
+    } catch(e) { container.innerHTML = '<div style="color:var(--red);font-size:12px;padding:8px">Error conectando</div>'; }
+  }
+
+  function escapeHtml(text) { if (!text) return ''; const d = document.createElement('div'); d.appendChild(document.createTextNode(text)); return d.innerHTML; }
+  function escapeAttr(text) { if (!text) return ''; return text.replace(/'/g, "\\'").replace(/"/g, '&quot;'); }
+
+
+  // ── Panel de Aprendizaje Interactivo ─────────────────────────────────────
+  let learnSessionId = 'session-' + Date.now();
+  let currentCurriculum = null;
+  let learnPhase = 'discovery';
+  let solveMode = false;
+
+  function openLearnPanel() {
+    learnSessionId = 'session-' + Date.now();
+    learnPhase = 'discovery';
+    currentCurriculum = null;
+    solveMode = false;
+    document.getElementById('learn-messages').innerHTML = `
+      <div class="learn-msg nyra">
+        <div class="lm-bubble">¡Hola! ¿Qué quieres aprender hoy? Puedo enseñarte cualquier tema desde cero. 🧠</div>
+      </div>`;
+    document.getElementById('learn-panel').classList.add('open');
+    setTimeout(() => document.getElementById('learn-input').focus(), 100);
+  }
+
+  function openSolveMode() {
+    learnSessionId = 'session-' + Date.now();
+    solveMode = true;
+    document.getElementById('learn-messages').innerHTML = `
+      <div class="learn-msg nyra">
+        <div class="lm-bubble">🔍 Modo resolución de problemas activado. Descríbeme el problema y lo analizaré usando todo mi conocimiento.</div>
+      </div>`;
+    document.getElementById('learn-panel').classList.add('open');
+    document.getElementById('learn-input').placeholder = 'Describe el problema...';
+    setTimeout(() => document.getElementById('learn-input').focus(), 100);
+  }
+
+  function closeLearnPanel() {
+    document.getElementById('learn-panel').classList.remove('open');
+    document.getElementById('learn-input').placeholder = 'Escribe qué quieres aprender...';
+    solveMode = false;
+  }
+
+  function handleLearnKey(e) {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendLearnMessage(); }
+  }
+
+  async function sendLearnMessage() {
+    const input = document.getElementById('learn-input');
+    const msg = input.value.trim();
+    if (!msg) return;
+
+    addLearnMsg(msg, 'user');
+    input.value = ''; input.style.height = 'auto';
+    addLearnTyping();
+
+    try {
+      if (solveMode) {
+        // Modo resolución de problemas
+        const res = await fetch(`${API}/nyra/solve`, {
+          method: 'POST', headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({ problem: msg })
+        });
+        const data = await res.json();
+        removeLearnTyping();
+        addSolutionMessage(data);
+      } else {
+        // Modo aprendizaje interactivo
+        const res = await fetch(`${API}/nyra/learn/chat`, {
+          method: 'POST', headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({ message: msg, session_id: learnSessionId })
+        });
+        const data = await res.json();
+        removeLearnTyping();
+        learnPhase = data.phase;
+        handleLearnResponse(data);
+      }
+      refreshStats();
+    } catch(e) {
+      removeLearnTyping();
+      addLearnMsg('Error conectando con el servidor', 'nyra');
+    }
+  }
+
+  function handleLearnResponse(data) {
+    if (data.phase === 'curriculum_ready') {
+      addLearnMsg(data.message, 'nyra');
+      addCurriculumCard(data.curriculum, data.intent);
+    } else if (data.phase === 'learning') {
+      addLearnMsg(data.message, 'nyra');
+      if (data.module_result) addModuleProgress(data.module_result, data.progress);
+    } else if (data.phase === 'complete') {
+      addLearnMsg(data.message, 'nyra');
+      addLearnMsg('Ahora puedes preguntarme cualquier cosa sobre este tema o resolver problemas con él. 🚀', 'nyra');
+      solveMode = false;
+    } else {
+      addLearnMsg(data.message, 'nyra');
+    }
+  }
+
+  function addCurriculumCard(curriculum, intent) {
+    if (!curriculum || !curriculum.modules) return;
+    const lm = document.getElementById('learn-messages');
+    const div = document.createElement('div');
+    div.className = 'learn-msg nyra';
+    const modules = curriculum.modules.map((m, i) => `
+      <div class="module-item">
+        <div class="module-num">${i+1}</div>
+        <div>
+          <div style="font-weight:600">${m.title}</div>
+          <div style="color:var(--muted);font-size:11px">${m.description || ''}</div>
+        </div>
+      </div>`).join('');
+
+    div.innerHTML = `<div class="lm-bubble">
+      <div class="curriculum-card">
+        <div class="cc-title">${curriculum.title || intent.topic}</div>
+        <div class="cc-desc">${curriculum.description || ''} · ${curriculum.estimated_time || ''}</div>
+        <div class="module-list">${modules}</div>
+        <button class="cc-confirm-btn" onclick="confirmCurriculum()">🚀 ¡Empezar a aprender!</button>
+      </div>
+    </div>`;
+    lm.appendChild(div);
+    lm.scrollTop = lm.scrollHeight;
+    currentCurriculum = curriculum;
+  }
+
+  function confirmCurriculum() {
+    document.querySelector('.cc-confirm-btn').disabled = true;
+    document.querySelector('.cc-confirm-btn').textContent = 'Aprendiendo...';
+    // Enviar confirmación
+    document.getElementById('learn-input').value = 'sí, empezar';
+    sendLearnMessage();
+  }
+
+  function addModuleProgress(result, progress) {
+    const lm = document.getElementById('learn-messages');
+    const div = document.createElement('div');
+    div.className = 'learn-msg nyra';
+    const [current, total] = progress.split('/').map(Number);
+    const pct = Math.round((current / total) * 100);
+
+    div.innerHTML = `<div class="lm-bubble">
+      <div class="learn-progress">
+        <div class="lp-bar"><div class="lp-fill" style="width:${pct}%"></div></div>
+        <div class="lp-text">${progress} módulos</div>
+      </div>
+      <div style="margin-top:8px;font-size:12px;color:var(--text2)">${result.summary || ''}</div>
+      <div style="margin-top:6px;font-size:11px;color:var(--muted)">Aprendí ${result.facts_learned} hechos</div>
+      ${current < total ? '<button class="cc-confirm-btn" style="margin-top:10px" onclick="nextModule()">Siguiente módulo →</button>' : ''}
+    </div>`;
+    lm.appendChild(div);
+    lm.scrollTop = lm.scrollHeight;
+  }
+
+  function nextModule() {
+    document.getElementById('learn-input').value = 'siguiente';
+    sendLearnMessage();
+  }
+
+  function addSolutionMessage(data) {
+    const lm = document.getElementById('learn-messages');
+    const div = document.createElement('div');
+    div.className = 'learn-msg nyra';
+    const chain = (data.reasoning_chain || []).map(s =>
+      `<div class="rc-step">${escapeHtml(s)}</div>`
+    ).join('');
+
+    div.innerHTML = `<div class="lm-bubble">
+      <div class="solution-card">
+        <div class="sc-title">✦ Solución encontrada · ${data.approaches_tried} enfoques probados</div>
+        <div class="sc-answer">${escapeHtml(data.solution || 'No encontré una solución clara.')}</div>
+        ${chain ? `<div class="reasoning-chain">${chain}</div>` : ''}
+      </div>
+      <div style="margin-top:8px;font-size:11px;color:var(--muted)">Usé ${data.facts_used} hechos de mi conocimiento</div>
+    </div>`;
+    lm.appendChild(div);
+    lm.scrollTop = lm.scrollHeight;
+  }
+
+  function addLearnMsg(text, who) {
+    const lm = document.getElementById('learn-messages');
+    const div = document.createElement('div');
+    div.className = `learn-msg ${who}`;
+    div.innerHTML = `<div class="lm-bubble">${escapeHtml(text)}</div>`;
+    lm.appendChild(div);
+    lm.scrollTop = lm.scrollHeight;
+  }
+
+  function addLearnTyping() {
+    const lm = document.getElementById('learn-messages');
+    const div = document.createElement('div');
+    div.className = 'learn-msg nyra'; div.id = 'learn-typing';
+    div.innerHTML = `<div class="lm-bubble"><div class="typing-bubble">
+      <div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div>
+    </div></div>`;
+    lm.appendChild(div); lm.scrollTop = lm.scrollHeight;
+  }
+
+  function removeLearnTyping() { document.getElementById('learn-typing')?.remove(); }
+
+  init();
+</script>
+</body>
+</html>

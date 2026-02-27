@@ -1,0 +1,539 @@
+{
+  "directed": true,
+  "multigraph": false,
+  "graph": {},
+  "nodes": [
+    {
+      "confidence": 0.5,
+      "example_count": 0,
+      "created_at": "2026-02-26 02:09:53.769389",
+      "id": "adn"
+    },
+    {
+      "confidence": 0.5,
+      "example_count": 3,
+      "created_at": "2026-02-26 02:09:53.774574",
+      "id": "información"
+    },
+    {
+      "confidence": 0.5,
+      "example_count": 0,
+      "created_at": "2026-02-26 02:09:53.787096",
+      "id": "células"
+    },
+    {
+      "confidence": 0.5,
+      "example_count": 3,
+      "created_at": "2026-02-26 02:09:53.788453",
+      "id": "unidad básica de la vida"
+    },
+    {
+      "confidence": 0.5,
+      "example_count": 0,
+      "created_at": "2026-02-26 02:09:53.794426",
+      "id": "evolución"
+    },
+    {
+      "confidence": 0.5,
+      "example_count": 3,
+      "created_at": "2026-02-26 02:09:53.795099",
+      "id": "diversidad"
+    },
+    {
+      "confidence": 0.5,
+      "example_count": 0,
+      "created_at": "2026-02-26 02:09:53.800307",
+      "id": "darwin"
+    },
+    {
+      "confidence": 0.5,
+      "example_count": 6,
+      "created_at": "2026-02-26 02:09:53.800967",
+      "id": "teoría"
+    },
+    {
+      "confidence": 0.5,
+      "example_count": 0,
+      "created_at": "2026-02-26 02:09:53.806107",
+      "id": "átomos"
+    },
+    {
+      "confidence": 0.5,
+      "example_count": 3,
+      "created_at": "2026-02-26 02:09:53.806739",
+      "id": "materia"
+    },
+    {
+      "confidence": 0.5,
+      "example_count": 0,
+      "created_at": "2026-02-26 02:09:53.811766",
+      "id": "electrones"
+    },
+    {
+      "confidence": 0.5,
+      "example_count": 3,
+      "created_at": "2026-02-26 02:09:53.812339",
+      "id": "núcleo"
+    },
+    {
+      "confidence": 0.5,
+      "example_count": 0,
+      "created_at": "2026-02-26 02:09:53.819735",
+      "id": "einstein"
+    },
+    {
+      "confidence": 0.5,
+      "example_count": 0,
+      "created_at": "2026-02-26 02:09:53.824576",
+      "id": "velocidad de la luz"
+    },
+    {
+      "confidence": 0.5,
+      "example_count": 3,
+      "created_at": "2026-02-26 02:09:53.825126",
+      "id": "de 300000 km por segundo"
+    },
+    {
+      "confidence": 0.5,
+      "example_count": 0,
+      "created_at": "2026-02-26 02:09:53.829288",
+      "id": "agujeros negros"
+    },
+    {
+      "confidence": 0.5,
+      "example_count": 3,
+      "created_at": "2026-02-26 02:09:53.829789",
+      "id": "gravedad extrema"
+    },
+    {
+      "confidence": 0.5,
+      "example_count": 0,
+      "created_at": "2026-02-26 02:09:53.831350",
+      "id": "agujeros"
+    },
+    {
+      "confidence": 0.5,
+      "example_count": 3,
+      "created_at": "2026-02-26 02:09:53.831907",
+      "id": "gravedad"
+    },
+    {
+      "confidence": 0.5,
+      "example_count": 0,
+      "created_at": "2026-02-26 02:09:53.836072",
+      "id": "filosofía"
+    },
+    {
+      "confidence": 0.5,
+      "example_count": 3,
+      "created_at": "2026-02-26 02:09:53.836560",
+      "id": "conocimiento"
+    },
+    {
+      "confidence": 0.5,
+      "example_count": 0,
+      "created_at": "2026-02-26 02:09:53.840405",
+      "id": "ética"
+    },
+    {
+      "confidence": 0.5,
+      "example_count": 3,
+      "created_at": "2026-02-26 02:09:53.841111",
+      "id": "bien"
+    },
+    {
+      "confidence": 0.5,
+      "example_count": 0,
+      "created_at": "2026-02-26 02:09:53.844748",
+      "id": "lógica"
+    },
+    {
+      "confidence": 0.5,
+      "example_count": 3,
+      "created_at": "2026-02-26 02:09:53.845210",
+      "id": "razonamiento"
+    },
+    {
+      "confidence": 0.5,
+      "example_count": 0,
+      "created_at": "2026-02-26 02:09:53.849039",
+      "id": "democracia"
+    },
+    {
+      "confidence": 0.5,
+      "example_count": 3,
+      "created_at": "2026-02-26 02:09:53.849507",
+      "id": "sistema de gobierno"
+    },
+    {
+      "confidence": 0.5,
+      "example_count": 0,
+      "created_at": "2026-02-26 02:09:53.853094",
+      "id": "libertad"
+    },
+    {
+      "confidence": 0.5,
+      "example_count": 3,
+      "created_at": "2026-02-26 02:09:53.853541",
+      "id": "derecho humano"
+    },
+    {
+      "confidence": 0.5,
+      "example_count": 0,
+      "created_at": "2026-02-26 02:09:53.857165",
+      "id": "justicia"
+    },
+    {
+      "confidence": 0.5,
+      "example_count": 3,
+      "created_at": "2026-02-26 02:09:53.857625",
+      "id": "equidad"
+    },
+    {
+      "confidence": 0.5,
+      "example_count": 0,
+      "created_at": "2026-02-26 02:09:53.861349",
+      "id": "empatía"
+    },
+    {
+      "confidence": 0.5,
+      "example_count": 3,
+      "created_at": "2026-02-26 02:09:53.861786",
+      "id": "entender los sentimientos de otros"
+    },
+    {
+      "confidence": 0.5,
+      "example_count": 0,
+      "created_at": "2026-02-26 02:09:53.867704",
+      "id": "internet"
+    },
+    {
+      "confidence": 0.5,
+      "example_count": 3,
+      "created_at": "2026-02-26 02:09:53.868204",
+      "id": "computadoras"
+    },
+    {
+      "confidence": 0.5,
+      "example_count": 0,
+      "created_at": "2026-02-26 02:09:53.872177",
+      "id": "algoritmos"
+    },
+    {
+      "confidence": 0.5,
+      "example_count": 3,
+      "created_at": "2026-02-26 02:09:53.872649",
+      "id": "instrucciones para resolver problemas"
+    },
+    {
+      "confidence": 0.5,
+      "example_count": 0,
+      "created_at": "2026-02-26 02:09:53.878120",
+      "id": "robots"
+    },
+    {
+      "confidence": 0.5,
+      "example_count": 3,
+      "created_at": "2026-02-26 02:09:53.878583",
+      "id": "automatizar tareas"
+    },
+    {
+      "confidence": 0.5,
+      "example_count": 3,
+      "created_at": "2026-02-26 02:09:53.880388",
+      "id": "tareas"
+    },
+    {
+      "confidence": 0.5,
+      "example_count": 0,
+      "created_at": "2026-02-26 02:09:53.888436",
+      "id": "música"
+    },
+    {
+      "confidence": 0.5,
+      "example_count": 12,
+      "created_at": "2026-02-26 02:09:53.889085",
+      "id": "arte"
+    },
+    {
+      "confidence": 0.5,
+      "example_count": 0,
+      "created_at": "2026-02-26 02:09:53.892498",
+      "id": "pintura"
+    },
+    {
+      "confidence": 0.5,
+      "example_count": 0,
+      "created_at": "2026-02-26 02:09:53.896197",
+      "id": "literatura"
+    },
+    {
+      "confidence": 0.5,
+      "example_count": 0,
+      "created_at": "2026-02-26 02:09:53.900185",
+      "id": "cine"
+    },
+    {
+      "confidence": 0.5,
+      "example_count": 0,
+      "created_at": "2026-02-26 02:09:53.904014",
+      "id": "shakespeare"
+    },
+    {
+      "confidence": 0.5,
+      "example_count": 3,
+      "created_at": "2026-02-26 02:09:53.904469",
+      "id": "escritor famoso"
+    },
+    {
+      "confidence": 0.5,
+      "example_count": 0,
+      "created_at": "2026-02-26 02:09:53.907972",
+      "id": "mozart"
+    },
+    {
+      "confidence": 0.5,
+      "example_count": 3,
+      "created_at": "2026-02-26 02:09:53.908405",
+      "id": "compositor famoso"
+    },
+    {
+      "confidence": 0.5,
+      "example_count": 0,
+      "created_at": "2026-02-26 02:09:53.912390",
+      "id": "leonardo da vinci"
+    },
+    {
+      "confidence": 0.5,
+      "example_count": 3,
+      "created_at": "2026-02-26 02:09:53.913098",
+      "id": "artista y científico"
+    }
+  ],
+  "edges": [
+    {
+      "relation": "contiene",
+      "weight": 1.0,
+      "times_reinforced": 3,
+      "created_at": "2026-02-26 02:09:53.777838",
+      "source": "adn",
+      "target": "información"
+    },
+    {
+      "relation": "es",
+      "weight": 1.1,
+      "times_reinforced": 3,
+      "created_at": "2026-02-26 02:09:53.789963",
+      "source": "células",
+      "target": "unidad básica de la vida"
+    },
+    {
+      "relation": "explica",
+      "weight": 1.0,
+      "times_reinforced": 3,
+      "created_at": "2026-02-26 02:09:53.796303",
+      "source": "evolución",
+      "target": "diversidad"
+    },
+    {
+      "relation": "propuso",
+      "weight": 1.0,
+      "times_reinforced": 3,
+      "created_at": "2026-02-26 02:09:53.802337",
+      "source": "darwin",
+      "target": "teoría"
+    },
+    {
+      "relation": "forman",
+      "weight": 1.0,
+      "times_reinforced": 3,
+      "created_at": "2026-02-26 02:09:53.807808",
+      "source": "átomos",
+      "target": "materia"
+    },
+    {
+      "relation": "rodean",
+      "weight": 1.0,
+      "times_reinforced": 3,
+      "created_at": "2026-02-26 02:09:53.813599",
+      "source": "electrones",
+      "target": "núcleo"
+    },
+    {
+      "relation": "desarrolló",
+      "weight": 1.0,
+      "times_reinforced": 3,
+      "created_at": "2026-02-26 02:09:53.820962",
+      "source": "einstein",
+      "target": "teoría"
+    },
+    {
+      "relation": "es",
+      "weight": 1.1,
+      "times_reinforced": 3,
+      "created_at": "2026-02-26 02:09:53.826104",
+      "source": "velocidad de la luz",
+      "target": "de 300000 km por segundo"
+    },
+    {
+      "relation": "tiene",
+      "weight": 1.1,
+      "times_reinforced": 3,
+      "created_at": "2026-02-26 02:09:53.830702",
+      "source": "agujeros negros",
+      "target": "gravedad extrema"
+    },
+    {
+      "relation": "tienen",
+      "weight": 1.0,
+      "times_reinforced": 3,
+      "created_at": "2026-02-26 02:09:53.833137",
+      "source": "agujeros",
+      "target": "gravedad"
+    },
+    {
+      "relation": "estudia",
+      "weight": 1.0,
+      "times_reinforced": 3,
+      "created_at": "2026-02-26 02:09:53.837477",
+      "source": "filosofía",
+      "target": "conocimiento"
+    },
+    {
+      "relation": "estudia",
+      "weight": 1.0,
+      "times_reinforced": 3,
+      "created_at": "2026-02-26 02:09:53.841973",
+      "source": "ética",
+      "target": "bien"
+    },
+    {
+      "relation": "estudia",
+      "weight": 1.0,
+      "times_reinforced": 3,
+      "created_at": "2026-02-26 02:09:53.846089",
+      "source": "lógica",
+      "target": "razonamiento"
+    },
+    {
+      "relation": "es",
+      "weight": 1.1,
+      "times_reinforced": 3,
+      "created_at": "2026-02-26 02:09:53.850353",
+      "source": "democracia",
+      "target": "sistema de gobierno"
+    },
+    {
+      "relation": "es",
+      "weight": 1.1,
+      "times_reinforced": 3,
+      "created_at": "2026-02-26 02:09:53.854414",
+      "source": "libertad",
+      "target": "derecho humano"
+    },
+    {
+      "relation": "busca",
+      "weight": 1.0,
+      "times_reinforced": 3,
+      "created_at": "2026-02-26 02:09:53.858483",
+      "source": "justicia",
+      "target": "equidad"
+    },
+    {
+      "relation": "es",
+      "weight": 1.1,
+      "times_reinforced": 3,
+      "created_at": "2026-02-26 02:09:53.862594",
+      "source": "empatía",
+      "target": "entender los sentimientos de otros"
+    },
+    {
+      "relation": "conecta",
+      "weight": 1.0,
+      "times_reinforced": 3,
+      "created_at": "2026-02-26 02:09:53.869000",
+      "source": "internet",
+      "target": "computadoras"
+    },
+    {
+      "relation": "es",
+      "weight": 1.1,
+      "times_reinforced": 3,
+      "created_at": "2026-02-26 02:09:53.873509",
+      "source": "algoritmos",
+      "target": "instrucciones para resolver problemas"
+    },
+    {
+      "relation": "puede",
+      "weight": 1.1,
+      "times_reinforced": 3,
+      "created_at": "2026-02-26 02:09:53.879563",
+      "source": "robots",
+      "target": "automatizar tareas"
+    },
+    {
+      "relation": "automatizar",
+      "weight": 1.0,
+      "times_reinforced": 3,
+      "created_at": "2026-02-26 02:09:53.881427",
+      "source": "robots",
+      "target": "tareas"
+    },
+    {
+      "relation": "es",
+      "weight": 1.1,
+      "times_reinforced": 3,
+      "created_at": "2026-02-26 02:09:53.890012",
+      "source": "música",
+      "target": "arte"
+    },
+    {
+      "relation": "es",
+      "weight": 1.1,
+      "times_reinforced": 3,
+      "created_at": "2026-02-26 02:09:53.893565",
+      "source": "pintura",
+      "target": "arte"
+    },
+    {
+      "relation": "es",
+      "weight": 1.1,
+      "times_reinforced": 3,
+      "created_at": "2026-02-26 02:09:53.897393",
+      "source": "literatura",
+      "target": "arte"
+    },
+    {
+      "relation": "es",
+      "weight": 1.1,
+      "times_reinforced": 3,
+      "created_at": "2026-02-26 02:09:53.901366",
+      "source": "cine",
+      "target": "arte"
+    },
+    {
+      "relation": "es",
+      "weight": 1.1,
+      "times_reinforced": 3,
+      "created_at": "2026-02-26 02:09:53.905363",
+      "source": "shakespeare",
+      "target": "escritor famoso"
+    },
+    {
+      "relation": "es",
+      "weight": 1.1,
+      "times_reinforced": 3,
+      "created_at": "2026-02-26 02:09:53.909317",
+      "source": "mozart",
+      "target": "compositor famoso"
+    },
+    {
+      "relation": "es",
+      "weight": 1.1,
+      "times_reinforced": 3,
+      "created_at": "2026-02-26 02:09:53.913933",
+      "source": "leonardo da vinci",
+      "target": "artista y científico"
+    }
+  ]
+}
